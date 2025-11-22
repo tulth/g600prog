@@ -17,8 +17,21 @@ A json byte format (`--bytes`) is also available.
 This bytes format is intended to be portable between versions (0.4+) of this tool.
 The human readable format is not planned to be portable between versions.
 
+## Installation
+
+`pip install pyusb`
+
+On Windows, replace the G600 driver with `libusb` using [Zadig](https://zadig.akeo.ie).
+
+1. In the Zadig menu bar, select `Options > List All Devices`.
+2. In the dropdown menu, select `Gaming Mouse G600 (Interface 1)`.
+3. Select `libusb-win32`.
+4. Click the `Replace Driver` button.
+5. If you want to remove the `libusb` driver, use [Driver Store Explorer](https://github.com/lostindark/DriverStoreExplorer) to delete the `g600.inf` driver by `libuwb`.
+
 ### Example Use
 
+#### Linux
 For example, to copy the current mouse configuration to a file called mouse_config.json:
 ```
 $ sudo ./g600prog.py MOUSE mouse_config.json
@@ -33,6 +46,11 @@ Leaving off the second argument causes it to print to stdout.
 So, to print your current mouse config:
 ```
 $ sudo ./g600prog.py MOUSE
+```
+
+#### macOS
+```
+% sudo python3 ./g600prog.py ...
 ```
 
 ## Modes and gshift

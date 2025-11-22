@@ -24,7 +24,7 @@ import collections
 import time
 import usb.core
 import usb.util
-
+import platform
 
 def main(argv):
     cfg = parseArgs(argv)
@@ -136,11 +136,12 @@ def readUsbMouseMappingRawBytes(debug=False):
     if debug:
         print("About to read USB...")
     dev = usb.core.find(idVendor=IDVENDOR, idProduct=IDPRODUCT)
-    if dev.is_kernel_driver_active(G600_CONTROL_INTERFACE) is True:
-        # tell the kernel to detach
-        dev.detach_kernel_driver(G600_CONTROL_INTERFACE)
-        # claim the device
-        usb.util.claim_interface(dev, G600_CONTROL_INTERFACE)
+    if platform.system() != 'Windows':
+        if dev.is_kernel_driver_active(G600_CONTROL_INTERFACE) is True:
+            # tell the kernel to detach
+            dev.detach_kernel_driver(G600_CONTROL_INTERFACE)
+            # claim the device
+            usb.util.claim_interface(dev, G600_CONTROL_INTERFACE)
     modes = []
     for reportId in G600_REPORT_IDS:
         replyMsg = dev.ctrl_transfer(bmRequestType=G600_READ_REQTYPE,  # this means control
@@ -156,7 +157,8 @@ def readUsbMouseMappingRawBytes(debug=False):
     # release the device
     usb.util.release_interface(dev, G600_CONTROL_INTERFACE)
     # reattach the device to the OS kernel
-    dev.attach_kernel_driver(G600_CONTROL_INTERFACE)
+    if platform.system() != 'Windows':
+        dev.attach_kernel_driver(G600_CONTROL_INTERFACE)
     # done
     if debug:
         print("...Done reading USB")
